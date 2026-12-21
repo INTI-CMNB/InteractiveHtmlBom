@@ -1,3 +1,15 @@
+interactivehtmlbom.inti-cmnb (2.13.0-1) stable; urgency=medium
+
+  * More truthful rendering of board outlines including castellated pad holes
+  * Board variant displayed in the header
+  * Support for native KiCad textboxes
+  * Editable quantity multiplier for BOM table
+  * Add ini configuration parsing
+  * Add support for KiCad 10 native barcodes/QR codes
+  * Add support for native KiCad knockout text
+
+ -- Salvador Eduardo Tropea <salvador@inti.gob.ar>  Mon, 21 Dec 2026 08:05:18 -0300
+
 interactivehtmlbom.inti-cmnb (2.11.2-1) stable; urgency=medium
 
   * KiCad 10 fixes:
