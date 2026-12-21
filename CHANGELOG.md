@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Note: only changes after the fork are listed.
 
 
+## [2.13.0-1] - 2026-12-21
+## Added
+- More truthful rendering of board outlines including castellated pad holes
+- Board variant displayed in the header
+- Support for native KiCad textboxes
+- Editable quantity multiplier for BOM table
+- Add ini configuration parsing
+- Support for KiCad 10 native barcodes/QR codes
+- Support for native KiCad knockout text
+
+
 ## [2.11.2-1] - 2026-05-26
 ### Fixed
 - KiCad 10 NPTH pads with no layers
