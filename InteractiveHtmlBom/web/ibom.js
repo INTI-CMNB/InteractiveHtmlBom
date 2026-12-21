@@ -14,6 +14,7 @@ var markedFootprints = new Set();
 var highlightedFootprints = [];
 var highlightedNet = null;
 var lastClicked;
+var qtyMultiplier = 1;
 
 function dbg(html) {
   dbgdiv.innerHTML = html;
@@ -77,7 +78,7 @@ function setDarkMode(value) {
 }
 
 function setShowBOMColumn(field, value) {
-  if (field === "references") {
+  if (field === "References") {
     var rl = document.getElementById("reflookup");
     rl.disabled = !value;
     if (!value) {
@@ -726,7 +727,7 @@ function populateBomBody(placeholderColumn = null, placeHolderElements = null) {
         } else if (column === "Quantity" && settings.bommode == "grouped") {
           // Quantity
           td = document.createElement("TD");
-          td.textContent = references.length;
+          td.textContent = references.length * qtyMultiplier;
           tr.appendChild(td);
         } else {
           // All the other fields
@@ -821,9 +822,29 @@ function highlightNextRow() {
   smoothScrollToRow(currentHighlightedRowId);
 }
 
+function updateBomFilterWarning() {
+  var reasons = [];
+  var front = settings.canvaslayout == "F";
+  // Only warn about the side when the other side has components
+  if (settings.bommode != "netlist" && settings.canvaslayout != "FB" &&
+    pcbdata.bom[front ? "B" : "F"].length > 0) {
+    reasons.push(front ? "front side only" : "back side only");
+  }
+  if (filter) {
+    reasons.push("filter");
+  }
+  if (reflookup && settings.bommode != "netlist") {
+    reasons.push("ref lookup");
+  }
+  var warning = document.getElementById("bom-filter-warning");
+  warning.textContent = "Table is filtered (" + reasons.join(", ") + "), saved file will not contain all rows";
+  warning.style.display = reasons.length ? "" : "none";
+}
+
 function populateBomTable() {
   populateBomHeader();
   populateBomBody();
+  updateBomFilterWarning();
   setBomHandlers();
   resizableGrid(bomhead);
 }
@@ -854,6 +875,12 @@ function netClicked(net) {
 
 function updateFilter(input) {
   filter = input.toLowerCase();
+  populateBomTable();
+}
+
+function updateQtyMultiplier(input) {
+  var value = parseInt(input);
+  qtyMultiplier = value > 0 ? value : 1;
   populateBomTable();
 }
 
@@ -896,6 +923,22 @@ function populateMetadata() {
   document.getElementById("revision").innerHTML = "Rev: " + pcbdata.metadata.revision;
   document.getElementById("company").innerHTML = pcbdata.metadata.company;
   document.getElementById("filedate").innerHTML = pcbdata.metadata.date;
+  ["title", "revision", "company", "date"].forEach(function(field) {
+    var element = document.getElementById(field === "date" ? "filedate" : field);
+    var value = pcbdata.metadata[field];
+    element.hidden = typeof value !== "string" || value.trim() === "";
+    element.title = element.textContent;
+  });
+  document.getElementById("board-info").hidden =
+      document.getElementById("title").hidden && document.getElementById("company").hidden;
+  document.getElementById("revision-info").hidden =
+      document.getElementById("revision").hidden && document.getElementById("filedate").hidden;
+  var variant = pcbdata.metadata.variant;
+  var variantElement = document.getElementById("variant");
+  var hasVariant = typeof variant === "string" && variant.trim() !== "";
+  variantElement.textContent = hasVariant ? "Variant: " + variant : "";
+  variantElement.title = variantElement.textContent;
+  variantElement.hidden = !hasVariant;
   if (pcbdata.metadata.title != "") {
     document.title = pcbdata.metadata.title + " BOM";
   }
@@ -1045,6 +1088,8 @@ function changeBomMode(mode) {
         chkbxs[i].disabled = true;
       }
   }
+
+  document.getElementById("qty-multiplier").hidden = mode != "grouped";
 
   writeStorage("bommode", mode);
   if (mode != settings.bommode) {

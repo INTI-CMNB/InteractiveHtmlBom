@@ -14,3 +14,10 @@ pp
 output
 htmlcov
 dist/
+
+# kicad's files
+.history
+*.lck
+*.kicad_prl
+*.kicad_pro
+*-backups

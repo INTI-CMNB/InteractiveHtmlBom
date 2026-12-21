@@ -8,7 +8,7 @@
   --pin1-outline-color: #ffb629;
   --pin1-outline-color-highlight: #ffb629;
   --pin1-outline-color-highlight-both: #fcbb39;
-  --pin1-outline-color-highlight-marked: #fdbe41;
+  --pin1-outline-color-highlight-marked: #00000000;
   --silkscreen-edge-color: #aa4;
   --silkscreen-polygon-color: #4aa;
   --silkscreen-text-color: #4aa;
@@ -168,10 +168,22 @@ canvas:active {
 }
 
 .fileinfo {
+  display: block;
   width: 100%;
-  max-width: 1000px;
   border: none;
-  padding: 3px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.fileinfo tbody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.2rem 2rem;
+}
+
+.fileinfo tr {
+  display: contents;
 }
 
 .fileinfo .title {
@@ -180,11 +192,28 @@ canvas:active {
 }
 
 .fileinfo td {
+  display: block;
+  /* Wrap at a usable column width, independently of the metadata text length. */
+  flex: 1 1 16rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+}
+
+.fileinfo .metadata-field {
   overflow: hidden;
   white-space: nowrap;
-  max-width: 1px;
-  width: 50%;
   text-overflow: ellipsis;
+}
+
+.fileinfo [hidden] {
+  display: none;
+}
+
+@container (max-width: 52rem) {
+  .fileinfo .title {
+    font-size: 18pt;
+  }
 }
 
 .bom {
@@ -364,6 +393,7 @@ canvas:active {
 
 .searchbox {
   float: left;
+  min-width: 80px;
   height: 40px;
   margin: 10px 5px;
   padding: 12px 32px;
@@ -393,20 +423,36 @@ canvas:active {
   color: #666;
 }
 
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
 .filter {
-  width: calc(60% - 64px);
+  flex: 3 1 0;
 }
 
 .reflookup {
-  width: calc(40% - 10px);
+  flex: 2 1 0;
 }
 
-input[type=text]:focus {
+.qty-multiplier {
+  flex: none;
+  width: 80px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: 8px center;
+  padding: 0 4px 0 24px;
+}
+
+input[type=text]:focus,
+input[type=number]:focus {
   background-color: white;
   border: 1px solid #333;
 }
 
-.dark input[type=text]:focus {
+.dark input[type=text]:focus,
+.dark input[type=number]:focus {
   background-color: #333;
   border: 1px solid #ccc;
 }
@@ -574,6 +620,15 @@ mark.highlight {
   border-top: 1px solid #ccc;
 }
 
+.menu-warning {
+  margin: 5px 5px 0 5px;
+  color: #c00;
+}
+
+.dark .menu-warning {
+  color: #f66;
+}
+
 .menu-textbox {
   float: left;
   height: 24px;
@@ -616,7 +671,7 @@ mark.highlight {
 #top {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
 }
 
@@ -662,6 +717,7 @@ mark.highlight {
 #fileinfodiv {
   flex: 20rem 1 0;
   overflow: auto;
+  container-type: inline-size;
 }
 
 #bomcontrols {

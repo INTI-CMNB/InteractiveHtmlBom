@@ -181,6 +181,9 @@ class HtmlSettingsPanelBase ( wx.Panel ):
         self.openBrowserCheckbox.SetValue(True)
         sbSizer10.Add( self.openBrowserCheckbox, 0, wx.ALL, 5 )
 
+        self.highlightRowOnClickCheckbox = wx.CheckBox( sbSizer10.GetStaticBox(), wx.ID_ANY, u"Highlight row on click instead of on hover", wx.DefaultPosition, wx.DefaultSize, 0 )
+        sbSizer10.Add( self.highlightRowOnClickCheckbox, 0, wx.ALL, 5 )
+
 
         b_sizer.Add( sbSizer10, 1, wx.EXPAND|wx.ALL, 5 )
 
@@ -342,8 +345,9 @@ class GeneralSettingsPanelBase ( wx.Panel ):
 
         blacklistSizer.Add( self.m_staticText1, 0, wx.ALL, 5 )
 
-        self.blacklistVirtualCheckbox = wx.CheckBox( blacklistSizer.GetStaticBox(), wx.ID_ANY, u"Blacklist virtual components", wx.DefaultPosition, wx.DefaultSize, 0 )
+        self.blacklistVirtualCheckbox = wx.CheckBox( blacklistSizer.GetStaticBox(), wx.ID_ANY, u"Filter excluded components", wx.DefaultPosition, wx.DefaultSize, 0 )
         self.blacklistVirtualCheckbox.SetValue(True)
+        self.blacklistVirtualCheckbox.SetToolTip( u"Filter components marked 'Exclude from BOM' in KiCad. For older KiCad versions and other parsers, exclusion is determined by the 'Virtual' attribute instead. Previously called 'Blacklist virtual components'. The 'Unspecified' footprint type alone is not excluded." )
         blacklistSizer.Add( self.blacklistVirtualCheckbox, 0, wx.ALL, 5 )
 
         self.blacklistEmptyValCheckbox = wx.CheckBox( blacklistSizer.GetStaticBox(), wx.ID_ANY, u"Blacklist components with empty value", wx.DefaultPosition, wx.DefaultSize, 0 )
