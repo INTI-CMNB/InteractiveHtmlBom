@@ -59,6 +59,8 @@ jobs:
   release:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -77,7 +79,7 @@ jobs:
           CHANGELOG_FILE: "CHANGELOG.md"
         with:
           args: |
-            package/${{needs.build.outputs.DEB_NAME}}
+            ${{needs.build.outputs.DEB_NAME}}
 
 #      - name: Trigger kicad_auto image build
 #        run: |
